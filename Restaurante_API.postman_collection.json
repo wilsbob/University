@@ -1,0 +1,400 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-restaurante-api",
+    "name": "Restaurante API — Endpoints completos",
+    "description": "Tabla resumen Programación III — FastAPI + Firebase + JWT.\n\n**Variables de colección:** `base_url` (ej. http://127.0.0.1:8000), `token` (Bearer tras login).\n\n**Admin:** pon `rol: admin` en Firestore `users/{uid}` y vuelve a hacer login para obtener JWT admin.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" },
+    { "key": "product_id", "value": "" },
+    { "key": "category_id", "value": "" },
+    { "key": "order_id", "value": "" },
+    { "key": "order_item_id", "value": "" },
+    { "key": "client_uid", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 Health",
+      "item": [
+        {
+          "name": "GET /api/v1/health/",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/health/",
+            "description": "Auth: No"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Auth",
+      "item": [
+        {
+          "name": "POST /api/v1/auth/register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Cliente Demo\",\n  \"email\": \"cliente@ejemplo.com\",\n  \"password\": \"TuPasswordSegura123\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/auth/register",
+            "description": "Auth: No"
+          }
+        },
+        {
+          "name": "POST /api/v1/auth/login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cliente@ejemplo.com\",\n  \"password\": \"TuPasswordSegura123\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/auth/login",
+            "description": "Copia access_token a la variable `token` de la colección."
+          }
+        },
+        {
+          "name": "GET /api/v1/auth/me",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/auth/me",
+            "description": "Auth: JWT"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Productos",
+      "item": [
+        {
+          "name": "GET /api/v1/products/",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/products/",
+            "description": "Auth: No — Listar todos"
+          }
+        },
+        {
+          "name": "GET /api/v1/products/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/products/{{product_id}}",
+            "description": "Auth: No — Ver uno (rellena product_id)"
+          }
+        },
+        {
+          "name": "POST /api/v1/products/",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pizza Margarita\",\n  \"descripcion\": \"Clásica\",\n  \"precio\": 45.5,\n  \"categoria\": \"Platos Fuertes\",\n  \"disponible\": true,\n  \"imagen_url\": null\n}"
+            },
+            "url": "{{base_url}}/api/v1/products/",
+            "description": "Auth: Admin JWT"
+          }
+        },
+        {
+          "name": "PUT /api/v1/products/{id}",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pizza Margarita\",\n  \"descripcion\": \"Actualizado\",\n  \"precio\": 49.0,\n  \"categoria\": \"Platos Fuertes\",\n  \"disponible\": true,\n  \"imagen_url\": null\n}"
+            },
+            "url": "{{base_url}}/api/v1/products/{{product_id}}",
+            "description": "Auth: Admin JWT"
+          }
+        },
+        {
+          "name": "DELETE /api/v1/products/{id}",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/v1/products/{{product_id}}",
+            "description": "Auth: Admin JWT"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Categorías",
+      "item": [
+        {
+          "name": "GET /api/v1/categories/",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/categories/",
+            "description": "Auth: No"
+          }
+        },
+        {
+          "name": "GET /api/v1/categories/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/categories/{{category_id}}",
+            "description": "Auth: No — Ver una categoría"
+          }
+        },
+        {
+          "name": "POST /api/v1/categories/",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Platos Fuertes\",\n  \"descripcion\": \"Platillos principales del menú\",\n  \"activa\": true\n}"
+            },
+            "url": "{{base_url}}/api/v1/categories/",
+            "description": "Auth: Admin JWT"
+          }
+        },
+        {
+          "name": "PUT /api/v1/categories/{id}",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Platos Fuertes\",\n  \"descripcion\": \"Actualizado\",\n  \"activa\": true\n}"
+            },
+            "url": "{{base_url}}/api/v1/categories/{{category_id}}",
+            "description": "Auth: Admin JWT"
+          }
+        },
+        {
+          "name": "DELETE /api/v1/categories/{id}",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/v1/categories/{{category_id}}",
+            "description": "Auth: Admin JWT"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Pedidos",
+      "item": [
+        {
+          "name": "POST /api/v1/orders/",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"producto_id\": \"abc123\", \"cantidad\": 2, \"precio_unitario\": 35.0 },\n    { \"producto_id\": \"def456\", \"cantidad\": 1, \"precio_unitario\": 20.0 }\n  ],\n  \"direccion_entrega\": \"Zona 10, Guatemala\",\n  \"notas\": \"Sin cebolla por favor\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/orders/",
+            "description": "Auth: JWT — Sustituye producto_id por IDs reales de Firestore."
+          }
+        },
+        {
+          "name": "GET /api/v1/orders/",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/orders/",
+            "description": "Auth: JWT — Admin: todos; cliente: solo los suyos"
+          }
+        },
+        {
+          "name": "GET /api/v1/orders/{id}",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}",
+            "description": "Auth: JWT — Ver pedido con items"
+          }
+        },
+        {
+          "name": "PUT /api/v1/orders/{id}/status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"en_preparacion\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/status",
+            "description": "Auth: Admin JWT — Estados: pendiente | en_preparacion | listo | entregado | cancelado"
+          }
+        },
+        {
+          "name": "GET /api/v1/orders/{id}/items",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/items",
+            "description": "Auth: JWT"
+          }
+        },
+        {
+          "name": "GET /api/v1/orders/{id}/items/{item_id}",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/items/{{order_item_id}}",
+            "description": "Auth: JWT — item_id sale del listado de items o de Firestore subcolección order_items"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Estado pedido (historial)",
+      "item": [
+        {
+          "name": "GET /api/v1/orders/{id}/history",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/history",
+            "description": "Auth: Admin JWT"
+          }
+        },
+        {
+          "name": "PUT /api/v1/orders/{id}/change-status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"en_preparacion\",\n  \"notas\": \"Pedido recibido en cocina\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/change-status",
+            "description": "Auth: Admin JWT — Actualiza estado y guarda historial en status_history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Admin Clientes",
+      "item": [
+        {
+          "name": "GET /api/v1/admin/clients/",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/admin/clients/",
+            "description": "Auth: Admin JWT"
+          }
+        },
+        {
+          "name": "GET /api/v1/admin/clients/{uid}",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/admin/clients/{{client_uid}}",
+            "description": "Auth: Admin JWT"
+          }
+        },
+        {
+          "name": "GET /api/v1/admin/clients/{uid}/orders",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/admin/clients/{{client_uid}}/orders",
+            "description": "Auth: Admin JWT"
+          }
+        },
+        {
+          "name": "PUT /api/v1/admin/clients/{uid}/deactivate",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": "{{base_url}}/api/v1/admin/clients/{{client_uid}}/deactivate",
+            "description": "Auth: Admin JWT"
+          }
+        }
+      ]
+    }
+  ]
+}
